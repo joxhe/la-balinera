@@ -66,7 +66,7 @@ export function DestacadosCarousel() {
             className="flex transition-transform duration-450 ease-in-out"
             style={{ transform: `translateX(-${index * 100}%)` }}
           >
-            {destacados.map((d) => (
+            {destacados.map((d, i) => (
               <div key={d.slug} className="flex w-full flex-none flex-wrap bg-surface">
                 <div className="relative aspect-6/5 flex-1 basis-75 border-r border-line-soft bg-surface">
                   <Image
@@ -75,6 +75,7 @@ export function DestacadosCarousel() {
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
+                    priority={i === 0}
                   />
                 </div>
                 <div className="flex flex-1 basis-80 flex-col justify-center gap-3.5 px-8 py-9">

@@ -1,10 +1,34 @@
 "use client";
 
 import { useState } from "react";
-import { PlaceholderImage } from "./PlaceholderImage";
 import { valores } from "@/lib/site-data";
 import { Reveal } from "./Reveal";
 import { BearingIcon } from "./icons/BearingIcon";
+
+const NOSOTROS_VIDEO_SRC: string | null = "/videos/nosotros.mp4";
+
+function NosotrosVideo() {
+  if (!NOSOTROS_VIDEO_SRC) {
+    return (
+      <div className="placeholder-grid relative flex aspect-video items-end rounded-2xl border border-line p-4">
+        <span className="rounded-md border border-line bg-white px-2.5 py-1.5 font-mono text-xs text-ink-soft">
+          video · recorrido del almacén (pendiente)
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <video
+      src={NOSOTROS_VIDEO_SRC}
+      autoPlay
+      muted
+      loop
+      playsInline
+      className="aspect-video w-full rounded-2xl border border-line bg-ink object-cover"
+    />
+  );
+}
 
 export function Nosotros() {
   const [verMas, setVerMas] = useState(false);
@@ -12,14 +36,11 @@ export function Nosotros() {
   return (
     <section id="nosotros" className="bg-white">
       <div className="mx-auto max-w-6xl px-5 pt-20">
-        <div className="flex flex-wrap items-start gap-12">
+        <div className="flex flex-wrap items-center gap-12">
           <Reveal className="min-w-72.5 flex-1 basis-85">
-            <PlaceholderImage
-              label="foto del almacén / mostrador"
-              className="aspect-[4/4.4] rounded-2xl"
-            />
+            <NosotrosVideo />
           </Reveal>
-          <Reveal delay={120} className="min-w-75 flex-1 basis-105">
+          <Reveal delay={120} className="min-w-75 flex-1 basis-85">
             <span className="mb-3.5 block text-[13px] font-bold tracking-widest text-brand uppercase">
               Nosotros
             </span>
@@ -46,33 +67,33 @@ export function Nosotros() {
             >
               {verMas ? "Ver menos" : "Ver más"}
             </button>
-
-            <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-              <div className="rounded-xl border border-line-soft bg-surface p-5.5">
-                <span className="mb-2.25 block text-[12.5px] font-bold tracking-widest text-brand uppercase">
-                  Misión
-                </span>
-                <span className="block text-[15px] leading-relaxed text-ink-soft">
-                  Proveer soluciones confiables y eficientes en todo tipo de rodamiento,
-                  retenedores, carbones, crucetas, lubricantes, bocines y o-ring para los
-                  sectores industrial, agrícola, automotriz y de motocicletas, con
-                  disponibilidad, alta calidad y un servicio al cliente excepcional.
-                </span>
-              </div>
-              <div className="rounded-xl border border-line-soft bg-surface p-5.5">
-                <span className="mb-2.25 block text-[12.5px] font-bold tracking-widest text-brand uppercase">
-                  Visión
-                </span>
-                <span className="block text-[15px] leading-relaxed text-ink-soft">
-                  Seguir siendo líderes en la distribución de rodamiento a nivel
-                  industrial, agrícola y automotriz, reconocidos por nuestros valores,
-                  innovación y mejoramiento continuo en Sucre, Córdoba, Bolívar y
-                  Magdalena.
-                </span>
-              </div>
-            </div>
           </Reveal>
         </div>
+
+        <Reveal delay={160} className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+          <div className="rounded-xl border border-line-soft bg-surface p-5.5">
+            <span className="mb-2.25 block text-[12.5px] font-bold tracking-widest text-brand uppercase">
+              Misión
+            </span>
+            <span className="block text-[15px] leading-relaxed text-ink-soft">
+              Proveer soluciones confiables y eficientes en todo tipo de rodamiento,
+              retenedores, carbones, crucetas, lubricantes, bocines y o-ring para los
+              sectores industrial, agrícola, automotriz y de motocicletas, con
+              disponibilidad, alta calidad y un servicio al cliente excepcional.
+            </span>
+          </div>
+          <div className="rounded-xl border border-line-soft bg-surface p-5.5">
+            <span className="mb-2.25 block text-[12.5px] font-bold tracking-widest text-brand uppercase">
+              Visión
+            </span>
+            <span className="block text-[15px] leading-relaxed text-ink-soft">
+              Seguir siendo líderes en la distribución de rodamiento a nivel
+              industrial, agrícola y automotriz, reconocidos por nuestros valores,
+              innovación y mejoramiento continuo en Sucre, Córdoba, Bolívar y
+              Magdalena.
+            </span>
+          </div>
+        </Reveal>
       </div>
 
       <Reveal delay={80} className="mt-11 border-t border-line-soft bg-surface">

@@ -55,7 +55,32 @@ export function Productos() {
           </label>
         </Reveal>
 
-        {seleccionado && (
+        {seleccionado && seleccionado.medidas.length === 0 && (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3.5 rounded-[14px] border-[1.5px] border-brand bg-white p-5.5">
+            <span className="text-[15.5px] text-ink-soft">
+              Se cotiza por referencia o por foto de la pieza.
+            </span>
+            <div className="flex gap-2.25">
+              <a
+                href={waLink(`Hola, necesito cotizar: ${seleccionado.name}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-[9px] bg-brand px-4 py-2.75 text-sm font-bold text-white hover:bg-brand-dark"
+              >
+                Cotizar
+              </a>
+              <button
+                type="button"
+                onClick={() => setSelSlug(null)}
+                className="rounded-[9px] border border-line px-4 py-2.75 text-sm font-bold text-ink-soft hover:border-brand hover:text-brand"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        )}
+
+        {seleccionado && seleccionado.medidas.length > 0 && (
           <div className="mb-6 overflow-hidden rounded-[14px] border-[1.5px] border-brand bg-white shadow-[0_12px_34px_rgba(17,24,39,.09)]">
             <div className="flex flex-wrap items-center justify-between gap-3.5 border-b border-line-soft bg-surface px-5.5 py-5">
               <span className="block">
@@ -149,6 +174,7 @@ export function Productos() {
                     fill
                     sizes="(max-width: 640px) 50vw, 200px"
                     className="object-cover"
+                    style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
                   />
                 </div>
                 <div className="flex flex-col gap-1.25 px-3.75 pt-3.75 pb-3">

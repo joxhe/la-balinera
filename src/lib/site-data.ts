@@ -138,6 +138,8 @@ export type ProductoCategoria = {
   sub: string;
   tipo: string;
   image: string;
+  /** CSS object-position, para fotos donde la pieza no queda centrada en el cuadro */
+  imagePosition?: string;
   medidas: Medida[];
 };
 
@@ -268,14 +270,160 @@ const catalogo: CatalogoEntry[] = [
   },
 ];
 
-export const productos: ProductoCategoria[] = catalogo.map((c) => ({
-  slug: c.id,
-  name: c.name,
-  sub: `${c.refs.length} referencias en catálogo`,
-  tipo: c.tipo,
-  image: `/images/productos/${c.id}.jpg`,
-  medidas: c.refs.map(([ref, d, D, B]) => mkMedida(ref, d, D, B)),
-}));
+// Piezas y consumibles sin medidas en mm/pulgadas — se cotizan por referencia o foto,
+// igual que antes funcionaban los "Complementos" (sin tabla de medidas).
+const otrosProductos: ProductoCategoria[] = [
+  {
+    slug: "lineales",
+    name: "Rodamientos lineales",
+    sub: "Varias medidas disponibles",
+    tipo: "Industrial",
+    image: "/images/productos/lineales.jpg",
+    medidas: [],
+  },
+  {
+    slug: "cubos-rueda",
+    name: "Cubos de ruedas",
+    sub: "Varias referencias automotrices",
+    tipo: "Automotriz",
+    image: "/images/productos/cubos-rueda.jpg",
+    medidas: [],
+  },
+  {
+    slug: "rodillos-cilindricos",
+    name: "Rodamientos de rodillos cilíndricos",
+    sub: "Varias medidas disponibles",
+    tipo: "Industrial",
+    image: "/images/productos/rodillos-cilindricos.jpg",
+    medidas: [],
+  },
+  {
+    slug: "seguidores-leva",
+    name: "Seguidores de levas",
+    sub: "Con tornillo excéntrico y fijo",
+    tipo: "Industrial",
+    image: "/images/productos/seguidores-leva.jpg",
+    medidas: [],
+  },
+  {
+    slug: "anillos-retencion",
+    name: "Anillos de retención",
+    sub: "Pines internos y externos, varias medidas",
+    tipo: "Industrial",
+    image: "/images/productos/anillos-retencion.jpg",
+    imagePosition: "center 70%",
+    medidas: [],
+  },
+  {
+    slug: "insercion",
+    name: "Rodamientos de inserción",
+    sub: "Con collarín de fijación",
+    tipo: "Agrícola",
+    image: "/images/productos/insercion.jpg",
+    medidas: [],
+  },
+  {
+    slug: "orings",
+    name: "O-rings",
+    sub: "Varias medidas disponibles",
+    tipo: "Industrial",
+    image: "/images/productos/orings.jpg",
+    imagePosition: "center 68%",
+    medidas: [],
+  },
+  {
+    slug: "grasa-superkote",
+    name: "Grasa Super Kote",
+    sub: "Tubo 114 g · potes 330 g y 454 g",
+    tipo: "Industrial",
+    image: "/images/productos/grasa-superkote.jpg",
+    medidas: [],
+  },
+  {
+    slug: "grasa-beg",
+    name: "Grasa BEG",
+    sub: "Presentaciones de 1 lb y 5 lb",
+    tipo: "Industrial",
+    image: "/images/productos/grasa-beg.jpg",
+    medidas: [],
+  },
+  {
+    slug: "extractores",
+    name: "Extractores de balineras",
+    sub: "Varios tamaños",
+    tipo: "Industrial",
+    image: "/images/productos/extractores.jpg",
+    medidas: [],
+  },
+  {
+    slug: "silicona-reinz",
+    name: "Silicona Victor Reinz",
+    sub: "Sellante universal Reinzosil",
+    tipo: "Automotriz",
+    image: "/images/productos/silicona-reinz.jpg",
+    medidas: [],
+  },
+  {
+    slug: "refrigerante",
+    name: "Líquido refrigerante",
+    sub: "BEGTONE · 0,946 litros",
+    tipo: "Automotriz",
+    image: "/images/productos/refrigerante.jpg",
+    medidas: [],
+  },
+  {
+    slug: "liquido-frenos",
+    name: "Líquido para frenos BEG",
+    sub: "DOT 3 · 240 cm³",
+    tipo: "Automotriz",
+    image: "/images/productos/liquido-frenos.jpg",
+    medidas: [],
+  },
+  {
+    slug: "lubricante-multiusos",
+    name: "Lubricante multiusos",
+    sub: "UNI-80 · aerosol 400 ml",
+    tipo: "Industrial",
+    image: "/images/productos/lubricante-multiusos.jpg",
+    medidas: [],
+  },
+  {
+    slug: "limpiador-contactos",
+    name: "Limpiador de contactos",
+    sub: "Eléctricos multiusos · 200 ml",
+    tipo: "Industrial",
+    image: "/images/productos/limpiador-contactos.jpg",
+    medidas: [],
+  },
+  {
+    slug: "balines",
+    name: "Balines - esferas sueltas",
+    sub: "Varias medidas y jaulas",
+    tipo: "Industrial",
+    image: "/images/productos/balines.jpg",
+    medidas: [],
+  },
+  {
+    slug: "retenedores-aceite",
+    name: "Retenedores de aceite",
+    sub: "Sellos, varias medidas",
+    tipo: "Industrial",
+    image: "/images/productos/retenedores-aceite.jpg",
+    medidas: [],
+  },
+];
+
+export const productos: ProductoCategoria[] = [
+  ...catalogo.map((c) => ({
+    slug: c.id,
+    name: c.name,
+    sub: `${c.refs.length} referencias en catálogo`,
+    tipo: c.tipo,
+    image: `/images/productos/${c.id}.jpg`,
+    medidas: c.refs.map(([ref, d, D, B]) => mkMedida(ref, d, D, B)),
+  })),
+  ...otrosProductos,
+];
 
 export const tiposFiltro = [
   "Todos",
