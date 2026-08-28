@@ -103,7 +103,7 @@ export function Hero() {
             <span className="block h-1 w-1 rounded-full bg-line" />
             <span className="text-[15px] font-bold text-ink">2 sedes en Sincelejo</span>
             <span className="block h-1 w-1 rounded-full bg-line" />
-            <span className="text-[15px] font-bold text-ink">Marcas originales</span>
+            <span className="text-[15px] font-bold text-ink">Las mejores marcas</span>
           </div>
         </div>
 

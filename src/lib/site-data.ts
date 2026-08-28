@@ -8,9 +8,11 @@ export const PHONE_TEL = "+576052785556";
 export const EMAIL = "labalinera1960@gmail.com";
 export const INSTAGRAM_HANDLE = "@la_balinera";
 export const INSTAGRAM_URL = "https://instagram.com/la_balinera";
+export const FACEBOOK_URL =
+  "https://www.facebook.com/p/Almac%C3%A9n-La-Balinera-100054351138352/";
 export const LOGO_SRC = "/images/logo.jpg";
-export const HORARIO_SEMANA = "Lun-Vie: 8:00 a.m. - 6:00 p.m.";
-export const HORARIO_SABADO = "Sáb: 8:00 a.m. - 1:00 p.m.";
+export const HORARIO_SEMANA = "Lun-Vie: 7:30 a.m. - 5:30 p.m.";
+export const HORARIO_SABADO = "Sáb: 8:00 a.m. - 3:00 p.m.";
 
 export function waLink(message?: string) {
   const base = `https://wa.me/${WA_NUMBER}`;
@@ -90,7 +92,7 @@ export const sectores: Sector[] = [
   {
     slug: "motocicletas",
     name: "Motocicletas",
-    desc: "Rodamientos de rueda, dirección y kits de transmisión.",
+    desc: "Rodamientos de rueda, dirección, de motor y de caja.",
     image: "/images/sectores/motocicletas.jpg",
   },
 ];
@@ -140,6 +142,8 @@ export type ProductoCategoria = {
   image: string;
   /** CSS object-position, para fotos donde la pieza no queda centrada en el cuadro */
   imagePosition?: string;
+  /** true = todavía no hay foto real; se muestra un placeholder en vez de <Image> */
+  imagePending?: boolean;
   medidas: Medida[];
 };
 
@@ -283,7 +287,7 @@ const otrosProductos: ProductoCategoria[] = [
   },
   {
     slug: "cubos-rueda",
-    name: "Cubos de ruedas",
+    name: "Cubos de rueda (bocines)",
     sub: "Varias referencias automotrices",
     tipo: "Automotriz",
     image: "/images/productos/cubos-rueda.jpg",
@@ -411,16 +415,31 @@ const otrosProductos: ProductoCategoria[] = [
     image: "/images/productos/retenedores-aceite.jpg",
     medidas: [],
   },
+  {
+    slug: "bicicletas",
+    name: "Rodamientos para bicicleta",
+    sub: "Varias medidas disponibles",
+    tipo: "Bicicletas",
+    image: "/images/productos/bicicletas.jpg",
+    medidas: [],
+  },
 ];
+
+// Categorías sin botón de medidas aunque tengan refs cargadas en el catálogo interno.
+const sinMedidas = new Set(["embrague"]);
 
 export const productos: ProductoCategoria[] = [
   ...catalogo.map((c) => ({
     slug: c.id,
     name: c.name,
-    sub: `${c.refs.length} referencias en catálogo`,
+    sub: sinMedidas.has(c.id)
+      ? "Varias referencias disponibles"
+      : `${c.refs.length} referencias en catálogo`,
     tipo: c.tipo,
     image: `/images/productos/${c.id}.jpg`,
-    medidas: c.refs.map(([ref, d, D, B]) => mkMedida(ref, d, D, B)),
+    medidas: sinMedidas.has(c.id)
+      ? []
+      : c.refs.map(([ref, d, D, B]) => mkMedida(ref, d, D, B)),
   })),
   ...otrosProductos,
 ];
@@ -431,6 +450,7 @@ export const tiposFiltro = [
   "Agrícola",
   "Automotriz",
   "Motocicletas",
+  "Bicicletas",
 ] as const;
 
 const destacadosSlugs = ["rigido", "dac", "chumaceras", "conico"];
@@ -488,7 +508,7 @@ export const marcas: Marca[] = [
   { name: "JTEKT", src: "/images/marcas/jtekt.png", width: 500, height: 242, cropTop: true },
   { name: "Koyo", src: "/images/marcas/koyo.jpg", width: 500, height: 235 },
   { name: "MOOG", src: "/images/marcas/moog.png", width: 824, height: 180 },
-  { name: "FAG", src: "/images/marcas/fag.png", width: 117, height: 122 },
+  { name: "FAG", src: "/images/marcas/fag.jpeg", width: 729, height: 462 },
   { name: "BEG", src: "/images/marcas/beg.png", width: 511, height: 196 },
   { name: "ISB", src: "/images/marcas/ISB_logo.jpg", width: 225, height: 225 },
   { name: "PFI", src: "/images/marcas/pfi_logo.png", width: 386, height: 131 },

@@ -15,7 +15,7 @@ export function Productos() {
   );
 
   const seleccionado: ProductoCategoria | null =
-    productos.find((p) => p.slug === selSlug) ?? null;
+    productos.find((p) => p.slug === selSlug && p.medidas.length > 0) ?? null;
 
   return (
     <section id="productos" className="bg-white">
@@ -55,32 +55,7 @@ export function Productos() {
           </label>
         </Reveal>
 
-        {seleccionado && seleccionado.medidas.length === 0 && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3.5 rounded-[14px] border-[1.5px] border-brand bg-white p-5.5">
-            <span className="text-[15.5px] text-ink-soft">
-              Se cotiza por referencia o por foto de la pieza.
-            </span>
-            <div className="flex gap-2.25">
-              <a
-                href={waLink(`Hola, necesito cotizar: ${seleccionado.name}`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-[9px] bg-brand px-4 py-2.75 text-sm font-bold text-white hover:bg-brand-dark"
-              >
-                Cotizar
-              </a>
-              <button
-                type="button"
-                onClick={() => setSelSlug(null)}
-                className="rounded-[9px] border border-line px-4 py-2.75 text-sm font-bold text-ink-soft hover:border-brand hover:text-brand"
-              >
-                Cerrar
-              </button>
-            </div>
-          </div>
-        )}
-
-        {seleccionado && seleccionado.medidas.length > 0 && (
+        {seleccionado && (
           <div className="mb-6 overflow-hidden rounded-[14px] border-[1.5px] border-brand bg-white shadow-[0_12px_34px_rgba(17,24,39,.09)]">
             <div className="flex flex-wrap items-center justify-between gap-3.5 border-b border-line-soft bg-surface px-5.5 py-5">
               <span className="block">
@@ -154,57 +129,90 @@ export function Productos() {
         )}
 
         <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4.5">
-          {filtrados.map((p, i) => (
-            <Reveal
-              key={p.slug}
-              delay={(i % 6) * 60}
-              className={`flex flex-col overflow-hidden rounded-[13px] border-[1.5px] bg-white hover:shadow-[0_8px_24px_rgba(17,24,39,.09)] ${
-                p.slug === selSlug ? "border-brand" : "border-line-soft"
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => setSelSlug(p.slug === selSlug ? null : p.slug)}
-                className="block cursor-pointer text-left"
+          {filtrados.map((p, i) => {
+            const tieneMedidas = p.medidas.length > 0;
+            return (
+              <Reveal
+                key={p.slug}
+                delay={(i % 6) * 60}
+                className={`flex flex-col overflow-hidden rounded-[13px] border-[1.5px] bg-white hover:shadow-[0_8px_24px_rgba(17,24,39,.09)] ${
+                  p.slug === selSlug ? "border-brand" : "border-line-soft"
+                }`}
               >
-                <div className="relative aspect-square bg-surface">
-                  <Image
-                    src={p.image}
-                    alt={p.name}
-                    fill
-                    sizes="(max-width: 640px) 50vw, 200px"
-                    className="object-cover"
-                    style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
-                  />
+                {tieneMedidas ? (
+                  <button
+                    type="button"
+                    onClick={() => setSelSlug(p.slug === selSlug ? null : p.slug)}
+                    className="block cursor-pointer text-left"
+                  >
+                    <ProductoFoto p={p} />
+                    <ProductoTexto p={p} />
+                  </button>
+                ) : (
+                  <div>
+                    <ProductoFoto p={p} />
+                    <ProductoTexto p={p} />
+                  </div>
+                )}
+                <div className="mt-auto flex gap-2 px-3.75 pb-3.75">
+                  {tieneMedidas && (
+                    <button
+                      type="button"
+                      onClick={() => setSelSlug(p.slug === selSlug ? null : p.slug)}
+                      className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-surface px-2.5 text-[13.5px] font-bold text-ink hover:bg-[#E6EBE8]"
+                    >
+                      Medidas
+                    </button>
+                  )}
+                  <a
+                    href={waLink(`Hola, necesito cotizar: ${p.name}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-11 flex-1 items-center justify-center rounded-lg border border-line px-2.5 text-center text-[13.5px] font-bold text-brand hover:border-brand hover:bg-brand hover:text-white"
+                  >
+                    Cotizar
+                  </a>
                 </div>
-                <div className="flex flex-col gap-1.25 px-3.75 pt-3.75 pb-3">
-                  <span className="text-[15px] leading-snug font-bold tracking-tight text-ink text-pretty">
-                    {p.name}
-                  </span>
-                  <span className="text-[12.5px] leading-snug text-ink-faint">{p.sub}</span>
-                </div>
-              </button>
-              <div className="mt-auto flex gap-2 px-3.75 pb-3.75">
-                <button
-                  type="button"
-                  onClick={() => setSelSlug(p.slug === selSlug ? null : p.slug)}
-                  className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-surface px-2.5 text-[13.5px] font-bold text-ink hover:bg-[#E6EBE8]"
-                >
-                  Medidas
-                </button>
-                <a
-                  href={waLink(`Hola, necesito cotizar: ${p.name}`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-11 flex-1 items-center justify-center rounded-lg border border-line px-2.5 text-center text-[13.5px] font-bold text-brand hover:border-brand hover:bg-brand hover:text-white"
-                >
-                  Cotizar
-                </a>
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>
+  );
+}
+
+function ProductoFoto({ p }: { p: ProductoCategoria }) {
+  if (p.imagePending) {
+    return (
+      <div className="placeholder-grid relative flex aspect-square items-end border-b border-line-soft p-3">
+        <span className="rounded-md border border-line bg-white px-2 py-1 font-mono text-[10px] text-ink-soft">
+          foto pendiente
+        </span>
+      </div>
+    );
+  }
+  return (
+    <div className="relative aspect-square bg-surface">
+      <Image
+        src={p.image}
+        alt={p.name}
+        fill
+        sizes="(max-width: 640px) 50vw, 200px"
+        className="object-cover"
+        style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
+      />
+    </div>
+  );
+}
+
+function ProductoTexto({ p }: { p: ProductoCategoria }) {
+  return (
+    <div className="flex flex-col gap-1.25 px-3.75 pt-3.75 pb-3">
+      <span className="text-[15px] leading-snug font-bold tracking-tight text-ink text-pretty">
+        {p.name}
+      </span>
+      <span className="text-[12.5px] leading-snug text-ink-faint">{p.sub}</span>
+    </div>
   );
 }

@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { Mail, Phone } from "lucide-react";
 import {
   EMAIL,
+  FACEBOOK_URL,
   HORARIO_SABADO,
   HORARIO_SEMANA,
   INSTAGRAM_HANDLE,
@@ -8,9 +10,9 @@ import {
   LOGO_SRC,
   PHONE_DISPLAY,
   PHONE_TEL,
-  WA_DISPLAY,
-  WA_GENERAL,
 } from "@/lib/site-data";
+import { FacebookIcon } from "./icons/FacebookIcon";
+import { InstagramIcon } from "./icons/InstagramIcon";
 
 export function Footer() {
   return (
@@ -67,18 +69,42 @@ export function Footer() {
           <span className="mb-3 block text-[12.5px] font-bold tracking-widest text-white uppercase">
             Contacto
           </span>
-          <div className="flex flex-col gap-1.75 text-[14.5px]">
-            <a href={`tel:${PHONE_TEL}`} className="text-white/72 hover:text-accent">
-              Tel. {PHONE_DISPLAY}
+          <div className="flex flex-wrap gap-2.5">
+            <a
+              href={`tel:${PHONE_TEL}`}
+              aria-label={`Llamar al ${PHONE_DISPLAY}`}
+              title={PHONE_DISPLAY}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 hover:border-accent hover:text-accent"
+            >
+              <Phone size={17} />
             </a>
-            <a href={WA_GENERAL} target="_blank" rel="noopener noreferrer" className="text-white/72 hover:text-accent">
-              WhatsApp {WA_DISPLAY}
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook de Almacén La Balinera"
+              title="Facebook"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 hover:border-accent hover:text-accent"
+            >
+              <FacebookIcon size={17} />
             </a>
-            <a href={`mailto:${EMAIL}`} className="text-white/72 hover:text-accent">
-              {EMAIL}
+            <a
+              href={`mailto:${EMAIL}`}
+              aria-label={`Escribir a ${EMAIL}`}
+              title={EMAIL}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 hover:border-accent hover:text-accent"
+            >
+              <Mail size={17} />
             </a>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-white/72 hover:text-accent">
-              {INSTAGRAM_HANDLE}
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram ${INSTAGRAM_HANDLE}`}
+              title={INSTAGRAM_HANDLE}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 hover:border-accent hover:text-accent"
+            >
+              <InstagramIcon size={17} />
             </a>
           </div>
         </div>

@@ -45,7 +45,7 @@ export function Nosotros() {
               Nosotros
             </span>
             <h2 className="mb-4.5 text-[28px] leading-tight font-extrabold tracking-tight text-ink sm:text-[38px]">
-              40 años surtiendo a la región
+              Líderes en rodamiento en la región
             </h2>
             <p className="mb-3.5 text-lg leading-relaxed text-ink-soft text-pretty">
               Somos una empresa con más de 40 años de trayectoria en la comercialización
