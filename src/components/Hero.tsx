@@ -99,7 +99,7 @@ export function Hero() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-7 gap-y-2.5 border-t border-line-soft pt-5.5">
-            <span className="text-[15px] font-bold text-ink">+40 años</span>
+            <span className="text-[15px] font-bold text-ink">Líderes en rodamiento</span>
             <span className="block h-1 w-1 rounded-full bg-line" />
             <span className="text-[15px] font-bold text-ink">2 sedes en Sincelejo</span>
             <span className="block h-1 w-1 rounded-full bg-line" />

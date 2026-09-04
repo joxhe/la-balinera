@@ -3,8 +3,9 @@
 
 export const WA_NUMBER = "573015730373";
 export const WA_DISPLAY = "301 573 0373";
-export const PHONE_DISPLAY = "(605) 278 5556";
-export const PHONE_TEL = "+576052785556";
+// El almacén dejó el fijo y ahora atiende por celular — mismo número que WhatsApp.
+export const PHONE_DISPLAY = WA_DISPLAY;
+export const PHONE_TEL = `+${WA_NUMBER}`;
 export const EMAIL = "labalinera1960@gmail.com";
 export const INSTAGRAM_HANDLE = "@la_balinera";
 export const INSTAGRAM_URL = "https://instagram.com/la_balinera";
@@ -499,14 +500,21 @@ export type Marca = {
   height?: number;
   /** Recorta solo la parte superior de la imagen (para logos con texto extra debajo) */
   cropTop?: boolean;
+  /** Ancho del recuadro en px, para logos combinados (dos marcas en una imagen) que necesitan más espacio */
+  boxWidth?: number;
 };
 
 export const marcas: Marca[] = [
   { name: "SKF", src: "/images/marcas/skf.svg", width: 352, height: 82 },
   { name: "Timken", src: "/images/marcas/timken.svg", width: 487, height: 104 },
   { name: "NTN", src: "/images/marcas/ntn.png", width: 500, height: 181 },
-  { name: "JTEKT", src: "/images/marcas/jtekt.png", width: 500, height: 242, cropTop: true },
-  { name: "Koyo", src: "/images/marcas/koyo.jpg", width: 500, height: 235 },
+  {
+    name: "JTEKT | Koyo",
+    src: "/images/marcas/jtekt-koyo.png",
+    width: 496,
+    height: 114,
+    boxWidth: 168,
+  },
   { name: "MOOG", src: "/images/marcas/moog.png", width: 824, height: 180 },
   { name: "FAG", src: "/images/marcas/fag.jpeg", width: 729, height: 462 },
   { name: "BEG", src: "/images/marcas/beg.png", width: 511, height: 196 },

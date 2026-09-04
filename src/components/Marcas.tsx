@@ -14,6 +14,7 @@ export function Marcas() {
             m.src ? (
               <div
                 key={m.name}
+                style={m.boxWidth ? { width: m.boxWidth } : undefined}
                 className={`relative flex w-20 flex-none items-center justify-center ${
                   m.cropTop ? "h-7 overflow-hidden" : "h-10"
                 }`}
@@ -24,6 +25,7 @@ export function Marcas() {
                   alt={m.name}
                   width={m.width}
                   height={m.height}
+                  style={m.boxWidth ? { maxWidth: m.boxWidth } : undefined}
                   className={
                     m.cropTop
                       ? "absolute top-0 left-1/2 h-auto w-24 max-w-none -translate-x-1/2 object-cover object-top"
