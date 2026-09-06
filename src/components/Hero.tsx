@@ -17,7 +17,7 @@ export function Hero() {
         <div className="min-w-75 flex-1 basis-105">
           <div className="mb-5.5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13px] font-bold tracking-wide text-brand uppercase">
             <span className="block h-1.5 w-1.5 rounded-full bg-accent" />
-            Desde 1960 en Sucre
+            Desde 1980 en Sucre
           </div>
           <h1 className="mb-5 text-[34px] leading-[1.05] font-extrabold tracking-tight text-ink text-balance sm:text-[44px] lg:text-[54px]">
             Almacén La Balinera

@@ -74,9 +74,9 @@ export function Productos() {
                 Cerrar
               </button>
             </div>
-            <div className="overflow-x-auto">
+            <div className="max-h-125 overflow-y-auto overflow-x-auto">
               <table className="w-full min-w-160 border-collapse">
-                <thead>
+                <thead className="sticky top-0 z-10">
                   <tr className="bg-white">
                     <th className="border-b border-line-soft px-5.5 py-3.5 text-left text-[12.5px] font-bold tracking-wide text-ink-soft uppercase">
                       Referencia
