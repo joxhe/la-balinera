@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { productos, tiposFiltro, waLink, type ProductoCategoria } from "@/lib/site-data";
 import { Reveal } from "./Reveal";
@@ -8,6 +8,7 @@ import { Reveal } from "./Reveal";
 export function Productos() {
   const [tipo, setTipo] = useState<(typeof tiposFiltro)[number]>("Todos");
   const [selSlug, setSelSlug] = useState<string | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const filtrados = useMemo(
     () => (tipo === "Todos" ? productos : productos.filter((p) => p.tipo === tipo)),
@@ -16,6 +17,12 @@ export function Productos() {
 
   const seleccionado: ProductoCategoria | null =
     productos.find((p) => p.slug === selSlug && p.medidas.length > 0) ?? null;
+
+  useEffect(() => {
+    if (seleccionado) {
+      panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [seleccionado]);
 
   return (
     <section id="productos" className="bg-white">
@@ -56,7 +63,10 @@ export function Productos() {
         </Reveal>
 
         {seleccionado && (
-          <div className="mb-6 overflow-hidden rounded-[14px] border-[1.5px] border-brand bg-white shadow-[0_12px_34px_rgba(17,24,39,.09)]">
+          <div
+            ref={panelRef}
+            className="mb-6 scroll-mt-24 overflow-hidden rounded-[14px] border-[1.5px] border-brand bg-white shadow-[0_12px_34px_rgba(17,24,39,.09)]"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3.5 border-b border-line-soft bg-surface px-5.5 py-5">
               <span className="block">
                 <span className="block text-[12.5px] font-bold tracking-widest text-brand uppercase">
