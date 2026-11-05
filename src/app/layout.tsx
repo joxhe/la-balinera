@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { League_Spartan, Montserrat } from "next/font/google";
 import "./globals.css";
 import {
   EMAIL,
@@ -9,11 +9,22 @@ import {
   sedes,
   mapEmbedSrc,
 } from "@/lib/site-data";
+import { SedeProvider } from "@/lib/sede-context";
+import { TopBar } from "@/components/TopBar";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { FloatingActions } from "@/components/FloatingActions";
 
-const plusJakarta = Plus_Jakarta_Sans({
+// Tipografías del brand book: League Spartan para titulares, Montserrat para texto e interfaz.
+const leagueSpartan = League_Spartan({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
-  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-league-spartan",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -42,13 +53,14 @@ export const metadata: Metadata = {
     siteName: "Almacén La Balinera",
     locale: "es_CO",
     type: "website",
+    images: [{ url: LOGO_SRC, width: 900, height: 300, alt: "Almacén La Balinera" }],
   },
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0e6e3a",
+  themeColor: "#0e270e",
 };
 
 function localBusinessJsonLd() {
@@ -80,8 +92,8 @@ export default function RootLayout({
   const jsonLd = localBusinessJsonLd();
 
   return (
-    <html lang="es" className={`${plusJakarta.variable} antialiased`}>
-      <body className="bg-white font-sans text-ink">
+    <html lang="es" className={`${leagueSpartan.variable} ${montserrat.variable} antialiased`}>
+      <body className="bg-white font-sans text-carbon">
         {jsonLd.map((entry, i) => (
           <script
             key={i}
@@ -89,7 +101,17 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(entry) }}
           />
         ))}
-        {children}
+        <SedeProvider>
+          <div className="flex min-h-dvh w-full flex-col overflow-x-clip bg-white">
+            <TopBar />
+            <Header />
+            <main id="contenido" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <FloatingActions />
+          </div>
+        </SedeProvider>
       </body>
     </html>
   );

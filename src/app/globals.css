@@ -1,39 +1,212 @@
 @import "tailwindcss";
 
+/*
+ * Sistema visual — Brand book La Balinera (bek agency)
+ * Paleta oficial: verde bosque, negro carbón, gris plata y marfil.
+ * Los tonos "musgo" se derivan del verde de los textos del brand book para
+ * cumplir contraste AA en web (musgo sobre marfil 4,9:1 · musgo claro sobre bosque 8,1:1).
+ */
 @theme inline {
-  --color-brand: #0e6e3a;
-  --color-brand-dark: #0a3d22;
-  --color-brand-darker: #08301b;
-  --color-accent: #2fb86a;
-  --color-ink: #111827;
-  --color-ink-soft: #4b5563;
-  --color-ink-faint: #98a2a0;
-  --color-surface: #f4f6f5;
-  --color-surface-alt: #f9fafa;
-  --color-line-soft: #e8ebea;
-  --color-line: #dce3df;
-  --font-sans: var(--font-plus-jakarta);
+  --color-bosque: #0e270e;
+  --color-bosque-hover: #1c3d1c;
+  --color-bosque-profundo: #0a1e0a;
+  --color-carbon: #212421;
+  --color-plata: #b9bbbc;
+  --color-marfil: #f4f2eb;
+  --color-papel: #efede6;
+  --color-musgo: #4a7417;
+  --color-musgo-claro: #a3c46b;
+  --color-musgo-claro-hover: #b6d47f;
+  --color-musgo-tenue: #eef3e4;
+  --color-grafito: #4a4f4a;
+  --color-gris: #6b706b;
+  --color-gris-pie: #9fa29d;
+  --color-texto-claro: #c9ccc6;
+  --color-texto-claro-2: #d9dad6;
+  --color-borde: #e4e1d8;
+  --color-borde-2: #d6d3c9;
+  --color-borde-campo: #c9c6bc;
+
+  --font-sans: var(--font-montserrat);
+  --font-display: var(--font-league-spartan);
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 40px);
+}
+
+@utility text-balance {
+  text-wrap: balance;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  color: var(--color-ink);
+  color: var(--color-carbon);
   background: #ffffff;
   -webkit-font-smoothing: antialiased;
 }
 
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--color-musgo-claro);
+  outline-offset: 3px;
+}
+
+/* Textura de placa diamantada del brand book, bajo un velo verde bosque */
+.textura-placa {
+  background-image:
+    linear-gradient(rgba(14, 39, 14, 0.93), rgba(14, 39, 14, 0.93)),
+    url("/images/brand/textura-placa.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Mapa de respaldo cuando no carga el iframe */
+.placeholder-grid {
+  background-color: var(--color-papel);
+  background-image:
+    linear-gradient(var(--color-marfil) 2px, transparent 2px),
+    linear-gradient(90deg, var(--color-marfil) 2px, transparent 2px);
+  background-size: 48px 48px;
+}
+
+/* ---------- Entrada del hero ---------- */
+@keyframes lb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-in {
+  animation: lb-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---------- Carrusel de destacados ---------- */
+.slide .slide-img {
+  transform: scale(1.08);
+  transition: transform 6.5s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.slide.is-active .slide-img {
+  transform: scale(1);
+}
+.slide .slide-t {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.slide.is-active .slide-t {
+  opacity: 1;
+  transform: none;
+}
+.slide.is-active .slide-t2 {
+  transition-delay: 0.12s;
+}
+.slide.is-active .slide-t3 {
+  transition-delay: 0.22s;
+}
+.slide.is-active .slide-t4 {
+  transition-delay: 0.32s;
+}
+
+.dot .dot-track {
+  width: 22px;
+  background: var(--color-borde-2);
+  transition:
+    width 0.35s ease,
+    background-color 0.35s ease;
+}
+.dot.is-active .dot-track {
+  width: 44px;
+}
+.dot:hover .dot-track {
+  background: var(--color-plata);
+}
+.dot-fill {
+  width: 0;
+}
+.dots-auto .dot.is-active .dot-fill {
+  animation: lb-fill 5s linear forwards;
+}
+.dots-static .dot.is-active .dot-fill {
+  width: 100%;
+}
+@keyframes lb-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ---------- Diagrama del rodamiento (catálogo de medidas) ---------- */
+.lb-m {
+  transform-box: view-box;
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+  vector-effect: non-scaling-stroke;
+}
+.lb-spin,
+.lb-spin-fast {
+  transform-box: view-box;
+  transform-origin: 110px 110px;
+  animation: lb-spin 18s linear infinite;
+}
+.lb-spin-fast {
+  animation-duration: 7s;
+}
+@keyframes lb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lb-dim {
+  transition: opacity 0.25s ease;
+}
+
+/* Foto de la categoría en el catálogo */
+@keyframes lb-photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.photo-in {
+  animation: lb-photo-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---------- Botón flotante de WhatsApp ---------- */
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(47, 184, 106, 0.55);
+    box-shadow:
+      0 0 0 3px var(--color-musgo-claro),
+      0 0 0 3px rgba(163, 196, 107, 0.55);
   }
   70% {
-    box-shadow: 0 0 0 16px rgba(47, 184, 106, 0);
+    box-shadow:
+      0 0 0 3px var(--color-musgo-claro),
+      0 0 0 18px rgba(163, 196, 107, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(47, 184, 106, 0);
+    box-shadow:
+      0 0 0 3px var(--color-musgo-claro),
+      0 0 0 3px rgba(163, 196, 107, 0);
   }
 }
 
@@ -41,20 +214,9 @@ body {
   animation: pulse-ring 2.6s infinite;
 }
 
-.placeholder-grid {
-  background-image: repeating-linear-gradient(
-    135deg,
-    var(--color-surface) 0 12px,
-    #eaeeec 12px 24px
-  );
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-pulse-ring {
-    animation: none;
   }
   *,
   *::before,
@@ -62,5 +224,6 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

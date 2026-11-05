@@ -1,31 +1,38 @@
 "use client";
 
-import { useState } from "react";
-import { valores } from "@/lib/site-data";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { BearingIcon } from "./icons/BearingIcon";
+import { Eyebrow, cls } from "./ui";
 
-const NOSOTROS_VIDEO_SRC: string | null = "/videos/nosotros.mp4";
+const NOSOTROS_VIDEO_SRC = "/videos/nosotros.mp4";
 
 function NosotrosVideo() {
-  if (!NOSOTROS_VIDEO_SRC) {
-    return (
-      <div className="placeholder-grid relative flex aspect-video items-end rounded-2xl border border-line p-4">
-        <span className="rounded-md border border-line bg-white px-2.5 py-1.5 font-mono text-xs text-ink-soft">
-          video · recorrido del almacén (pendiente)
-        </span>
-      </div>
-    );
-  }
+  const ref = useRef<HTMLVideoElement>(null);
+
+  // Algunos navegadores ignoran `muted` en el HTML inicial y bloquean el autoplay.
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.pause();
+      return;
+    }
+    v.play().catch(() => {});
+  }, []);
 
   return (
     <video
+      ref={ref}
       src={NOSOTROS_VIDEO_SRC}
       autoPlay
       muted
       loop
       playsInline
-      className="aspect-video w-full rounded-2xl border border-line bg-ink object-cover"
+      preload="metadata"
+      aria-label="Recorrido por Almacén La Balinera"
+      className="block aspect-video w-full rounded-lg bg-carbon object-cover"
     />
   );
 }
@@ -35,91 +42,65 @@ export function Nosotros() {
 
   return (
     <section id="nosotros" className="bg-white">
-      <div className="mx-auto max-w-6xl px-5 pt-20">
-        <div className="flex flex-wrap items-center gap-12">
-          <Reveal className="min-w-72.5 flex-1 basis-85">
+      <div className="container-site pt-14 pb-12 sm:pt-25 sm:pb-22">
+        <div className="flex flex-wrap items-center gap-7 sm:gap-14">
+          <Reveal className="min-w-0 flex-[1_1_480px]">
             <NosotrosVideo />
           </Reveal>
-          <Reveal delay={120} className="min-w-75 flex-1 basis-85">
-            <span className="mb-3.5 block text-[13px] font-bold tracking-widest text-brand uppercase">
-              Nosotros
-            </span>
-            <h2 className="mb-4.5 text-[28px] leading-tight font-extrabold tracking-tight text-ink sm:text-[38px]">
-              Líderes en rodamiento en la región
-            </h2>
-            <p className="mb-3.5 text-lg leading-relaxed text-ink-soft text-pretty">
-              Somos una empresa con más de 40 años de trayectoria en la comercialización
-              de todo tipo de rodamiento; pioneros y líderes en el sector industrial,
-              agrícola, automotriz y de motocicletas.
+          <Reveal delay={120} className="min-w-0 flex-[1_1_440px]">
+            <Eyebrow className="mb-4">Nosotros</Eyebrow>
+            <h2 className={`${cls.h2} mb-5 text-bosque`}>Líderes en rodamiento en la región</h2>
+            <p className="mb-3.5 text-base leading-[1.65] text-grafito sm:text-lg">
+              Somos una empresa con más de 40 años de trayectoria en la comercialización de todo
+              tipo de rodamiento; pioneros y líderes en el sector industrial, agrícola, automotriz y
+              de motocicletas.
             </p>
-            {verMas && (
-              <p className="mb-3.5 text-base leading-relaxed text-ink-soft">
-                Nos caracterizamos por nuestro compromiso con todos nuestros clientes y
-                calidad en nuestros productos. Distribuimos al detal y al por mayor en
-                Sucre, Córdoba, Bolívar y Magdalena, con dos puntos de atención en
-                Sincelejo y asesoría técnica en mostrador.
-              </p>
-            )}
+            <p id="nosotros-mas" hidden={!verMas} className="mb-3.5 text-base leading-[1.7] text-grafito">
+              Nos caracterizamos por nuestro compromiso con todos nuestros clientes y calidad en
+              nuestros productos. Distribuimos al detal y al por mayor en Sucre, Córdoba, Bolívar y
+              Magdalena, con dos puntos de atención en Sincelejo y asesoría técnica en mostrador.
+            </p>
             <button
               type="button"
+              aria-expanded={verMas}
+              aria-controls="nosotros-mas"
               onClick={() => setVerMas((v) => !v)}
-              className="text-[15px] font-bold text-brand hover:text-accent"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[15px] font-bold text-musgo hover:text-bosque hover:underline hover:underline-offset-4"
             >
               {verMas ? "Ver menos" : "Ver más"}
+              <ChevronDown
+                size={16}
+                aria-hidden="true"
+                className={`transition-transform duration-200 ${verMas ? "rotate-180" : ""}`}
+              />
             </button>
           </Reveal>
         </div>
 
-        <Reveal delay={160} className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-          <div className="rounded-xl border border-line-soft bg-surface p-5.5">
-            <span className="mb-2.25 block text-[12.5px] font-bold tracking-widest text-brand uppercase">
+        <Reveal delay={160} className="mt-8 grid grid-cols-1 gap-3 sm:mt-14 sm:gap-5 md:grid-cols-2">
+          <div className="rounded-lg border border-borde bg-marfil px-5 py-5 sm:px-7 sm:pt-7 sm:pb-7.5">
+            <h3 className="mb-3 text-[13px] font-semibold tracking-[0.16em] text-musgo uppercase">
               Misión
-            </span>
-            <span className="block text-[15px] leading-relaxed text-ink-soft">
-              Proveer soluciones confiables y eficientes en todo tipo de rodamiento,
-              retenedores, carbones, crucetas, lubricantes, bocines y o-ring para los
-              sectores industrial, agrícola, automotriz y de motocicletas, con
-              disponibilidad, alta calidad y un servicio al cliente excepcional.
-            </span>
+            </h3>
+            <p className="text-[14.5px] leading-[1.7] text-carbon sm:text-base">
+              Proveer soluciones confiables y eficientes en todo tipo de rodamiento, retenedores,
+              carbones, crucetas, lubricantes, bocines y o-ring para los sectores industrial,
+              agrícola, automotriz y de motocicletas, con disponibilidad, alta calidad y un servicio
+              al cliente excepcional.
+            </p>
           </div>
-          <div className="rounded-xl border border-line-soft bg-surface p-5.5">
-            <span className="mb-2.25 block text-[12.5px] font-bold tracking-widest text-brand uppercase">
+          <div className="rounded-lg border border-borde bg-marfil px-5 py-5 sm:px-7 sm:pt-7 sm:pb-7.5">
+            <h3 className="mb-3 text-[13px] font-semibold tracking-[0.16em] text-musgo uppercase">
               Visión
-            </span>
-            <span className="block text-[15px] leading-relaxed text-ink-soft">
-              Seguir siendo líderes en la distribución de rodamiento a nivel
-              industrial, agrícola y automotriz, reconocidos por nuestros valores,
-              innovación y mejoramiento continuo en Sucre, Córdoba, Bolívar y
-              Magdalena.
-            </span>
+            </h3>
+            <p className="text-[14.5px] leading-[1.7] text-carbon sm:text-base">
+              Seguir siendo líderes en la distribución de rodamiento a nivel industrial, agrícola y
+              automotriz, reconocidos por nuestros valores, innovación y mejoramiento continuo en
+              Sucre, Córdoba, Bolívar y Magdalena.
+            </p>
           </div>
         </Reveal>
       </div>
-
-      <Reveal delay={80} className="mt-11 border-t border-line-soft bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-9">
-          <span className="mb-5 block text-[12.5px] font-bold tracking-widest text-brand uppercase">
-            Valores empresariales
-          </span>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-x-6 gap-y-5">
-            {valores.map((v) => (
-              <div key={v.name} className="flex items-start gap-3">
-                <span className="flex h-9.5 w-9.5 flex-none items-center justify-center rounded-full border border-line bg-white text-brand">
-                  <BearingIcon size={19} />
-                </span>
-                <span className="block pt-0.5">
-                  <span className="block text-[14.5px] font-extrabold tracking-tight text-ink">
-                    {v.name}
-                  </span>
-                  <span className="block text-[12.5px] leading-relaxed text-ink-soft">
-                    {v.desc}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Reveal>
     </section>
   );
 }

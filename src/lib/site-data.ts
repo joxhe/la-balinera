@@ -11,7 +11,11 @@ export const INSTAGRAM_HANDLE = "@la_balinera";
 export const INSTAGRAM_URL = "https://instagram.com/la_balinera";
 export const FACEBOOK_URL =
   "https://www.facebook.com/p/Almac%C3%A9n-La-Balinera-100054351138352/";
-export const LOGO_SRC = "/images/logo.jpg";
+// Logos del brand book (bek agency). El de color va sobre fondos claros; el blanco sobre verde o carbón.
+export const LOGO_SRC = "/images/brand/logo-color.png";
+export const LOGO_WHITE_SRC = "/images/brand/logo-white.png";
+export const ISOLOGO_WHITE_SRC = "/images/brand/isologo-white.png";
+export const LOGO_SIZE = { width: 900, height: 300 };
 export const HORARIO_SEMANA = "Lun-Vie: 7:30 a.m. - 5:30 p.m.";
 export const HORARIO_SABADO = "Sáb: 8:00 a.m. - 3:00 p.m.";
 
@@ -632,6 +636,44 @@ export const productos: ProductoCategoria[] = [
   ...otrosProductos,
 ];
 
+// ---------- Catálogo técnico de medidas (/medidas/[slug]) ----------
+
+export type Ref = [ref: string, d: number, D: number, B: number];
+
+export type CategoriaMedidas = {
+  slug: string;
+  name: string;
+  tipo: string;
+  image: string;
+  refs: Ref[];
+  /** Serie que se muestra al entrar (solo categorías con series). */
+  serieInicial: string;
+};
+
+const serieInicial: Record<string, string> = { rigido: "62xx", conico: "302xx" };
+
+export const categoriasMedidas: CategoriaMedidas[] = catalogo
+  .filter((c) => !sinMedidas.has(c.id))
+  .map((c) => ({
+    slug: c.id,
+    name: c.name,
+    tipo: c.tipo,
+    image: `/images/productos/${c.id}.jpg`,
+    refs: c.refs as Ref[],
+    serieInicial: serieInicial[c.id] ?? "Todas",
+  }));
+
+/** Agrupa referencias por serie (solo rígidos y cónicos, que tienen muchas). */
+export function serieDe(slug: string, ref: string): string | null {
+  if (slug === "rigido") return ref.length === 3 ? "Miniatura" : `${ref.slice(0, 2)}xx`;
+  if (slug === "conico") return ref.startsWith("33") ? "33xxx" : `${ref.slice(0, 3)}xx`;
+  return null;
+}
+
+export function medidasHref(slug: string) {
+  return `/medidas/${slug}`;
+}
+
 export const tiposFiltro = [
   "Todos",
   "Industrial",
@@ -679,35 +721,26 @@ export const valores: Valor[] = [
 ];
 
 // Marcas confirmadas por foto del aviso físico del almacén (2026-08-07).
-// Logo real cuando se pudo descargar un asset oficial confiable; si no, wordmark de texto.
+// Versiones recortadas y con fondo transparente en /images/marcas/web para que todas
+// queden del mismo tamaño visual en la cuadrícula.
 export type Marca = {
   name: string;
-  src?: string;
-  width?: number;
-  height?: number;
-  /** Recorta solo la parte superior de la imagen (para logos con texto extra debajo) */
-  cropTop?: boolean;
-  /** Ancho del recuadro en px, para logos combinados (dos marcas en una imagen) que necesitan más espacio */
-  boxWidth?: number;
+  src: string;
+  width: number;
+  height: number;
 };
 
 export const marcas: Marca[] = [
-  { name: "SKF", src: "/images/marcas/skf.svg", width: 352, height: 82 },
-  { name: "Timken", src: "/images/marcas/timken.svg", width: 487, height: 104 },
-  { name: "NTN", src: "/images/marcas/ntn.png", width: 500, height: 181 },
-  {
-    name: "JTEKT | Koyo",
-    src: "/images/marcas/jtekt-koyo.png",
-    width: 496,
-    height: 114,
-    boxWidth: 168,
-  },
-  { name: "MOOG", src: "/images/marcas/moog.png", width: 824, height: 180 },
-  { name: "FAG", src: "/images/marcas/fag.jpeg", width: 729, height: 462 },
-  { name: "BEG", src: "/images/marcas/beg.png", width: 511, height: 196 },
-  { name: "ISB", src: "/images/marcas/ISB_logo.jpg", width: 225, height: 225 },
-  { name: "PFI", src: "/images/marcas/pfi_logo.png", width: 386, height: 131 },
-  { name: "Spicer", src: "/images/marcas/spicer_logo.webp", width: 500, height: 276 },
+  { name: "SKF", src: "/images/marcas/web/skf.svg", width: 352, height: 82 },
+  { name: "Timken", src: "/images/marcas/web/timken.svg", width: 487, height: 104 },
+  { name: "NTN", src: "/images/marcas/web/ntn.png", width: 480, height: 174 },
+  { name: "FAG", src: "/images/marcas/web/fag.png", width: 400, height: 186 },
+  { name: "JTEKT Koyo", src: "/images/marcas/web/jtekt-koyo.png", width: 431, height: 75 },
+  { name: "MOOG", src: "/images/marcas/web/moog.png", width: 480, height: 105 },
+  { name: "Spicer", src: "/images/marcas/web/spicer.png", width: 446, height: 250 },
+  { name: "BEG", src: "/images/marcas/web/beg.png", width: 380, height: 178 },
+  { name: "ISB", src: "/images/marcas/web/isb.png", width: 192, height: 120 },
+  { name: "PFI", src: "/images/marcas/web/pfi.png", width: 138, height: 95 },
 ];
 
 export type Faq = { q: string; a: string };

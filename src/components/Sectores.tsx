@@ -1,53 +1,56 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { sectores, sectorWaLink } from "@/lib/site-data";
 import { Reveal } from "./Reveal";
+import { Eyebrow, cls } from "./ui";
 
 export function Sectores() {
   return (
-    <section id="sectores" className="bg-brand-dark text-white">
-      <div className="mx-auto max-w-6xl px-5 py-19">
-        <Reveal>
-          <span className="mb-3.5 block text-[13px] font-bold tracking-widest text-accent uppercase">
+    <section id="sectores" className="bg-bosque text-marfil">
+      <div className="container-site py-14 sm:py-25">
+        <Reveal className="mb-7 max-w-170 sm:mb-11">
+          <Eyebrow tone="dark" className="mb-4">
             Sectores
-          </span>
-          <h2 className="mb-3.5 text-[28px] leading-tight font-extrabold tracking-tight text-white sm:text-4xl">
-            Nuestros clientes por sector
-          </h2>
-          <p className="mb-10.5 max-w-155 text-lg text-white/72">
-            Talleres, fincas, plantas y técnicos en refacciones de toda la región. Dinos en
-            qué trabajas y te ayudamos a encontrar la referencia exacta.
+          </Eyebrow>
+          <h2 className={`${cls.h2} mb-4 text-marfil`}>Nuestros clientes por sector</h2>
+          <p className={`${cls.lead} text-texto-claro`}>
+            Talleres, fincas, plantas y técnicos en refacciones de toda la región. Dinos en qué
+            trabajas y te ayudamos a encontrar la referencia exacta.
           </p>
         </Reveal>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4.5">
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {sectores.map((s, i) => (
             <Reveal
               key={s.slug}
               delay={i * 80}
-              className="group flex flex-col overflow-hidden rounded-[14px] border border-white/13 bg-white/5 hover:border-accent hover:bg-white/9"
+              className="group flex overflow-hidden rounded-lg border border-marfil/14 bg-marfil/5 transition-colors hover:border-musgo-claro sm:flex-col"
             >
-              <div className="relative aspect-16/10 bg-brand-dark">
+              <div className="relative w-28 flex-none overflow-hidden bg-bosque-profundo sm:aspect-16/10 sm:w-full">
                 <Image
                   src={s.image}
                   alt={s.name}
                   fill
-                  sizes="(max-width: 768px) 100vw, 25vw"
-                  className="object-cover opacity-92"
+                  sizes="(max-width: 640px) 112px, (max-width: 1024px) 50vw, 300px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="flex flex-1 flex-col gap-2.75 p-5.5 pb-6">
-                <span className="text-[19px] font-extrabold tracking-tight text-white">
+              <div className="flex min-w-0 flex-1 flex-col gap-1 px-3.5 pt-3.5 pb-2.5 sm:gap-2.5 sm:p-5.5 sm:pb-6">
+                <h3 className="font-display text-xl leading-[1.1] font-bold text-marfil sm:text-[23px]">
                   {s.name}
-                </span>
-                <span className="flex-1 text-[14.5px] leading-relaxed text-white/70">
+                </h3>
+                <p className="flex-1 text-[13.5px] leading-normal text-texto-claro sm:text-[15px] sm:leading-[1.6]">
                   {s.desc}
-                </span>
+                </p>
                 <a
                   href={sectorWaLink(s.name)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.75 text-[14.5px] font-bold text-accent group-hover:text-white"
+                  aria-label={`Cotizar para el sector ${s.name.toLowerCase()}`}
+                  className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-musgo-claro hover:text-marfil hover:underline hover:underline-offset-4"
                 >
-                  Cotizar →
+                  Cotizar
+                  <ArrowRight size={16} aria-hidden="true" />
                 </a>
               </div>
             </Reveal>

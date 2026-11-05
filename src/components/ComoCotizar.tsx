@@ -1,34 +1,40 @@
 import { pasos } from "@/lib/site-data";
 import { Reveal } from "./Reveal";
+import { cls } from "./ui";
 
 export function ComoCotizar() {
   return (
-    <section className="border-y border-line-soft bg-surface">
-      <div className="mx-auto max-w-6xl px-5 py-17.5">
+    <section id="cotizar" className="border-y border-borde bg-marfil">
+      <div className="container-site py-14 sm:py-23">
         <Reveal>
-          <h2 className="mb-10 text-[26px] leading-tight font-extrabold tracking-tight text-ink sm:text-4xl">
-            Cómo cotizar en 3 pasos
-          </h2>
+          <h2 className={`${cls.h2} mb-6 text-bosque sm:mb-10`}>Cómo cotizar en 3 pasos</h2>
         </Reveal>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4.5">
+        <ol className="grid grid-cols-1 gap-3 sm:gap-5 md:grid-cols-3">
           {pasos.map((p, i) => (
-            <Reveal
-              key={p.n}
-              delay={i * 100}
-              className="rounded-[13px] border border-line-soft bg-white p-6.5"
-            >
-              <span className="mb-4 flex h-8.5 w-8.5 items-center justify-center rounded-[9px] bg-brand text-[15px] font-extrabold text-white">
-                {p.n}
-              </span>
-              <span className="mb-1.75 block text-[17px] font-extrabold tracking-tight">
-                {p.title}
-              </span>
-              <span className="block text-[15px] leading-relaxed text-ink-soft">
-                {p.desc}
-              </span>
-            </Reveal>
+            <li key={p.n} className="flex">
+              <Reveal
+                delay={i * 100}
+                className="flex w-full gap-4 rounded-lg border border-borde bg-white p-5 sm:block sm:px-7 sm:pt-7.5 sm:pb-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex h-10 w-10 flex-none items-center justify-center rounded-md bg-bosque font-display text-lg font-bold text-musgo-claro sm:mb-5.5 sm:h-11 sm:w-11 sm:text-xl"
+                >
+                  {p.n}
+                </span>
+                <span className="block">
+                  <span className="mb-1.5 block font-display text-[19px] leading-[1.2] font-semibold text-bosque sm:mb-2.5 sm:text-[22px]">
+                    <span className="sr-only">Paso {p.n}: </span>
+                    {p.title}
+                  </span>
+                  <span className="block text-[14.5px] leading-[1.6] text-grafito sm:text-[15px] sm:leading-[1.65]">
+                    {p.desc}
+                  </span>
+                </span>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

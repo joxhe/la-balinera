@@ -3,26 +3,27 @@ type BearingIconProps = {
   className?: string;
 };
 
-export function BearingIcon({ size = 20, className }: BearingIconProps) {
+/** Rodamiento visto de frente: pista exterior, pista interior y seis bolas. */
+export function BearingIcon({ size = 24, className }: BearingIconProps) {
   return (
     <svg
-      viewBox="0 0 22 22"
+      viewBox="0 0 24 24"
       width={size}
       height={size}
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
+      strokeWidth={1.6}
       aria-hidden="true"
       className={className}
     >
-      <circle cx="11" cy="11" r="8.2" />
-      <circle cx="11" cy="11" r="4.4" />
-      <circle cx="11" cy="4.1" r="1" fill="currentColor" stroke="none" />
-      <circle cx="16.9" cy="7.5" r="1" fill="currentColor" stroke="none" />
-      <circle cx="16.9" cy="14.5" r="1" fill="currentColor" stroke="none" />
-      <circle cx="5.1" cy="14.5" r="1" fill="currentColor" stroke="none" />
-      <circle cx="5.1" cy="7.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="12" cy="5" r="1.4" />
+      <circle cx="18.06" cy="8.5" r="1.4" />
+      <circle cx="18.06" cy="15.5" r="1.4" />
+      <circle cx="12" cy="19" r="1.4" />
+      <circle cx="5.94" cy="15.5" r="1.4" />
+      <circle cx="5.94" cy="8.5" r="1.4" />
     </svg>
   );
 }

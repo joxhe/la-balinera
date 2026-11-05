@@ -1,228 +1,135 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
-import { productos, tiposFiltro, waLink, type ProductoCategoria } from "@/lib/site-data";
+import Link from "next/link";
+import { medidasHref, productos, tiposFiltro, waLink } from "@/lib/site-data";
 import { Reveal } from "./Reveal";
+import { Eyebrow, cls } from "./ui";
+
+type Tipo = (typeof tiposFiltro)[number];
+
+// En móvil se muestran estas primeras líneas y el resto con "Ver más".
+const VISIBLES_MOVIL = 6;
 
 export function Productos() {
-  const [tipo, setTipo] = useState<(typeof tiposFiltro)[number]>("Todos");
-  const [selSlug, setSelSlug] = useState<string | null>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const [tipo, setTipo] = useState<Tipo>("Todos");
+  const [verTodos, setVerTodos] = useState(false);
 
   const filtrados = useMemo(
     () => (tipo === "Todos" ? productos : productos.filter((p) => p.tipo === tipo)),
     [tipo]
   );
 
-  const seleccionado: ProductoCategoria | null =
-    productos.find((p) => p.slug === selSlug && p.medidas.length > 0) ?? null;
-
-  useEffect(() => {
-    if (seleccionado) {
-      panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, [seleccionado]);
-
   return (
     <section id="productos" className="bg-white">
-      <div className="mx-auto max-w-6xl px-5 py-20">
-        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-5">
-          <div className="min-w-95 flex-1">
-            <span className="mb-3.5 block text-[13px] font-bold tracking-widest text-brand uppercase">
-              Productos
-            </span>
-            <h2 className="mb-3 text-[28px] leading-tight font-extrabold tracking-tight text-ink sm:text-4xl">
-              Líneas de producto
-            </h2>
-            <p className="max-w-140 text-lg text-ink-soft">
-              Elige el tipo de rodamiento, abre la categoría y consulta las medidas en
-              milímetros y pulgadas. Cada referencia abre WhatsApp con el mensaje ya
-              escrito.
-            </p>
-          </div>
-          <label className="flex flex-none flex-col gap-1.75">
-            <span className="text-[13px] font-bold tracking-wide text-ink-soft uppercase">
-              Filtrar por sector
-            </span>
-            <select
-              value={tipo}
-              onChange={(e) => {
-                setTipo(e.target.value as (typeof tiposFiltro)[number]);
-                setSelSlug(null);
-              }}
-              className="min-w-55 cursor-pointer rounded-[10px] border-[1.5px] border-line px-4 py-3.25 text-base font-semibold text-ink focus:border-brand focus:outline-none"
-            >
-              {tiposFiltro.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-          </label>
+      <div className="container-site py-14 sm:py-25">
+        <Reveal className="mb-7 max-w-170 sm:mb-9">
+          <Eyebrow className="mb-4">Productos</Eyebrow>
+          <h2 className={`${cls.h2} mb-4 text-bosque`}>Líneas de producto</h2>
+          <p className={`${cls.lead} text-grafito`}>
+            Elige el tipo de rodamiento, abre la categoría y consulta las medidas en milímetros y
+            pulgadas. Cada referencia abre WhatsApp con el mensaje ya escrito.
+          </p>
         </Reveal>
 
-        {seleccionado && (
-          <div
-            ref={panelRef}
-            className="mb-6 scroll-mt-24 overflow-hidden rounded-[14px] border-[1.5px] border-brand bg-white shadow-[0_12px_34px_rgba(17,24,39,.09)]"
+        <div className="mb-6 flex flex-col gap-2.5 sm:mb-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+          <span
+            id="filtro-sector"
+            className="text-[13px] font-semibold tracking-[0.12em] text-grafito uppercase"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3.5 border-b border-line-soft bg-surface px-5.5 py-5">
-              <span className="block">
-                <span className="block text-[12.5px] font-bold tracking-widest text-brand uppercase">
-                  Medidas
-                </span>
-                <span className="block text-[19px] font-extrabold tracking-tight">
-                  {seleccionado.name}
-                </span>
-              </span>
-              <button
-                type="button"
-                onClick={() => setSelSlug(null)}
-                className="rounded-lg border border-line px-3.5 py-2.25 text-sm font-bold text-ink-soft hover:border-brand hover:text-brand"
-              >
-                Cerrar
-              </button>
-            </div>
-            <div className="max-h-125 overflow-y-auto overflow-x-auto">
-              <table className="w-full min-w-160 border-collapse">
-                <thead className="sticky top-0 z-10">
-                  <tr className="bg-white">
-                    <th className="border-b border-line-soft px-5.5 py-3.5 text-left text-[12.5px] font-bold tracking-wide text-ink-soft uppercase">
-                      Referencia
-                    </th>
-                    <th className="border-b border-line-soft px-4 py-3.5 text-left text-[12.5px] font-bold tracking-wide text-ink-soft uppercase">
-                      Ø interior (d)
-                    </th>
-                    <th className="border-b border-line-soft px-4 py-3.5 text-left text-[12.5px] font-bold tracking-wide text-ink-soft uppercase">
-                      Ø exterior (D)
-                    </th>
-                    <th className="border-b border-line-soft px-4 py-3.5 text-left text-[12.5px] font-bold tracking-wide text-ink-soft uppercase">
-                      Ancho (B)
-                    </th>
-                    <th className="border-b border-line-soft px-5.5 py-3.5 text-right text-[12.5px] font-bold tracking-wide text-ink-soft uppercase">
-                      &nbsp;
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {seleccionado.medidas.map((m) => (
-                    <tr key={m.ref} className="border-b border-[#F1F4F3] hover:bg-surface-alt">
-                      <td className="px-5.5 py-3.75 font-mono text-[15.5px] font-extrabold text-ink">
-                        {m.ref}
-                      </td>
-                      <td className="px-4 py-3.75 text-[15px] text-ink">
-                        {m.d} <span className="text-ink-faint">· {m.dIn}</span>
-                      </td>
-                      <td className="px-4 py-3.75 text-[15px] text-ink">
-                        {m.D} <span className="text-ink-faint">· {m.DIn}</span>
-                      </td>
-                      <td className="px-4 py-3.75 text-[15px] text-ink">
-                        {m.B} <span className="text-ink-faint">· {m.BIn}</span>
-                      </td>
-                      <td className="px-5.5 py-3.75 text-right">
-                        <a
-                          href={waLink(`Hola, necesito cotizar la referencia ${m.ref} (${seleccionado.name})`)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="rounded-lg border border-line px-3.25 py-2 text-[13.5px] font-bold whitespace-nowrap text-brand hover:border-brand hover:bg-brand hover:text-white"
-                        >
-                          Cotizar
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            Filtrar por sector
+          </span>
+          <div role="group" aria-labelledby="filtro-sector" className="flex flex-wrap gap-2">
+            {tiposFiltro.map((t) => {
+              const activo = t === tipo;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={activo}
+                  onClick={() => setTipo(t)}
+                  className={`min-h-11 cursor-pointer rounded-full border px-4 text-sm font-semibold transition-colors sm:px-4.5 ${
+                    activo
+                      ? "border-bosque bg-bosque text-marfil"
+                      : "border-borde-2 bg-white text-carbon hover:border-bosque"
+                  }`}
+                >
+                  {t}
+                </button>
+              );
+            })}
           </div>
-        )}
+        </div>
 
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4.5">
+        <p aria-live="polite" className="sr-only">
+          {filtrados.length} líneas de producto
+        </p>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] sm:gap-4">
           {filtrados.map((p, i) => {
             const tieneMedidas = p.medidas.length > 0;
+            const ocultoEnMovil = !verTodos && i >= VISIBLES_MOVIL;
             return (
-              <Reveal
+              <article
                 key={p.slug}
-                delay={(i % 6) * 60}
-                className={`flex flex-col overflow-hidden rounded-[13px] border-[1.5px] bg-white hover:shadow-[0_8px_24px_rgba(17,24,39,.09)] ${
-                  p.slug === selSlug ? "border-brand" : "border-line-soft"
+                className={`flex flex-col overflow-hidden rounded-lg border border-borde bg-white transition-shadow duration-200 hover:shadow-[0_12px_32px_rgba(14,39,14,.08)] ${
+                  ocultoEnMovil ? "max-sm:hidden" : ""
                 }`}
               >
-                {tieneMedidas ? (
-                  <button
-                    type="button"
-                    onClick={() => setSelSlug(p.slug === selSlug ? null : p.slug)}
-                    className="block cursor-pointer text-left"
-                  >
-                    <ProductoFoto p={p} />
-                    <ProductoTexto p={p} />
-                  </button>
-                ) : (
-                  <div>
-                    <ProductoFoto p={p} />
-                    <ProductoTexto p={p} />
-                  </div>
-                )}
-                <div className="mt-auto flex gap-2 px-3.75 pb-3.75">
+                <div className="relative aspect-square overflow-hidden bg-papel">
+                  <Image
+                    src={p.image}
+                    alt={p.name}
+                    fill
+                    sizes="(max-width: 640px) 50vw, 220px"
+                    className="object-cover"
+                    style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
+                  />
+                </div>
+                <div className="flex flex-col gap-1 px-3 pt-3 pb-2.5 sm:px-3.5 sm:pt-3.5 sm:pb-3">
+                  <h3 className="font-display text-base leading-[1.2] font-semibold text-pretty text-bosque sm:text-[17px]">
+                    {p.name}
+                  </h3>
+                  <span className="text-[12.5px] leading-snug text-grafito sm:text-[13px]">
+                    {p.sub}
+                  </span>
+                </div>
+                <div className="mt-auto flex gap-1.5 px-2.5 pb-2.5 sm:gap-2 sm:px-3.5 sm:pb-3.5">
                   {tieneMedidas && (
-                    <button
-                      type="button"
-                      onClick={() => setSelSlug(p.slug === selSlug ? null : p.slug)}
-                      className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-surface px-2.5 text-[13.5px] font-bold text-ink hover:bg-[#E6EBE8]"
+                    <Link
+                      href={medidasHref(p.slug)}
+                      aria-label={`Ver medidas: ${p.name}`}
+                      className="flex min-h-11 flex-1 items-center justify-center rounded-md bg-marfil px-2 text-[13px] font-semibold text-bosque transition-colors hover:bg-[#E6E3D9] sm:text-sm"
                     >
                       Medidas
-                    </button>
+                    </Link>
                   )}
                   <a
                     href={waLink(`Hola, necesito cotizar: ${p.name}`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 flex-1 items-center justify-center rounded-lg border border-line px-2.5 text-center text-[13.5px] font-bold text-brand hover:border-brand hover:bg-brand hover:text-white"
+                    aria-label={`Cotizar ${p.name} por WhatsApp`}
+                    className={`${cls.btnBase} ${cls.btnOutline} min-h-11 flex-1 px-2 text-[13px] sm:text-sm`}
                   >
                     Cotizar
                   </a>
                 </div>
-              </Reveal>
+              </article>
             );
           })}
         </div>
+
+        {!verTodos && filtrados.length > VISIBLES_MOVIL && (
+          <button
+            type="button"
+            onClick={() => setVerTodos(true)}
+            className={`${cls.btnBase} ${cls.btnOutline} mt-4 min-h-12 w-full cursor-pointer text-[15px] sm:hidden`}
+          >
+            Ver más ({filtrados.length - VISIBLES_MOVIL})
+          </button>
+        )}
       </div>
     </section>
-  );
-}
-
-function ProductoFoto({ p }: { p: ProductoCategoria }) {
-  if (p.imagePending) {
-    return (
-      <div className="placeholder-grid relative flex aspect-square items-end border-b border-line-soft p-3">
-        <span className="rounded-md border border-line bg-white px-2 py-1 font-mono text-[10px] text-ink-soft">
-          foto pendiente
-        </span>
-      </div>
-    );
-  }
-  return (
-    <div className="relative aspect-square bg-surface">
-      <Image
-        src={p.image}
-        alt={p.name}
-        fill
-        sizes="(max-width: 640px) 50vw, 200px"
-        className="object-cover"
-        style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
-      />
-    </div>
-  );
-}
-
-function ProductoTexto({ p }: { p: ProductoCategoria }) {
-  return (
-    <div className="flex flex-col gap-1.25 px-3.75 pt-3.75 pb-3">
-      <span className="text-[15px] leading-snug font-bold tracking-tight text-ink text-pretty">
-        {p.name}
-      </span>
-      <span className="text-[12.5px] leading-snug text-ink-faint">{p.sub}</span>
-    </div>
   );
 }

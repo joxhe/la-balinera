@@ -3,7 +3,12 @@
 import { useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { WA_GENERAL, waLink } from "@/lib/site-data";
+import { WhatsAppIcon } from "./icons/WhatsAppIcon";
 import { Reveal } from "./Reveal";
+import { cls } from "./ui";
+
+const campo =
+  "block w-full rounded-md border border-borde-campo bg-white px-3.5 text-base font-medium text-carbon outline-none transition-colors focus:border-bosque";
 
 export function Contacto() {
   const [sent, setSent] = useState(false);
@@ -19,77 +24,93 @@ export function Contacto() {
   }
 
   return (
-    <section id="contacto" className="bg-brand-dark">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-11 px-5 py-18.5">
-        <Reveal className="min-w-72.5 flex-1 basis-100">
-          <h2 className="mb-3.5 text-[28px] leading-tight font-extrabold tracking-tight text-white sm:text-4xl">
+    <section id="contacto" className="textura-placa text-marfil">
+      <div className="container-site flex flex-wrap items-center gap-x-18 gap-y-7 py-14 sm:py-24">
+        <Reveal className="min-w-0 flex-[1_1_460px]">
+          <h2 className="mb-3 font-display text-[32px] leading-none font-bold tracking-[-0.02em] text-balance sm:mb-4.5 sm:text-[clamp(2.1rem,4vw,3.4rem)]">
             ¿Necesitas una referencia específica?
           </h2>
-          <p className="mb-7 max-w-120 text-lg leading-relaxed text-white/72">
-            Mándanos el número de la pieza o una foto. Te confirmamos disponibilidad y
-            precio el mismo día.
+          <p className="mb-6 max-w-120 text-base leading-[1.65] text-texto-claro sm:mb-7.5 sm:text-lg">
+            Mándanos el número de la pieza o una foto. Te confirmamos disponibilidad y precio el
+            mismo día.
           </p>
           <a
             href={WA_GENERAL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block rounded-xl bg-accent px-7.5 py-4.25 text-[17px] font-extrabold text-brand-dark hover:bg-white"
+            className={`${cls.btnBase} ${cls.btnMoss} min-h-14 w-full px-7 text-[17px] sm:w-auto`}
           >
+            <WhatsAppIcon size={20} />
             Escribir por WhatsApp
           </a>
         </Reveal>
 
-        <Reveal delay={120} className="min-w-72.5 flex-1 basis-90 rounded-2xl bg-white p-7">
+        <Reveal
+          delay={120}
+          className="w-full min-w-0 flex-[1_1_380px] rounded-lg bg-white p-5 text-carbon shadow-[0_24px_48px_rgba(0,0,0,.25)] sm:max-w-120 sm:p-7.5"
+        >
           {sent ? (
-            <div className="px-1 py-6.5 text-center">
-              <span className="mb-3.5 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand">
-                <Check size={18} className="text-white" strokeWidth={3} />
+            <div role="status" className="px-1 py-7 text-center">
+              <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-bosque text-musgo-claro">
+                <Check size={20} strokeWidth={3} aria-hidden="true" />
               </span>
-              <span className="mb-1.5 block text-[19px] font-extrabold tracking-tight">
+              <span className="mb-1.5 block font-display text-[23px] font-bold text-bosque">
                 ¡Solicitud enviada!
               </span>
-              <span className="block text-[15px] text-ink-soft">
+              <span className="block text-[15px] text-grafito">
                 Te respondemos por WhatsApp en el transcurso del día.
               </span>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-3.25">
-              <span className="text-[17px] font-extrabold tracking-tight">
+            <form onSubmit={handleSubmit} className="flex flex-col">
+              <h3 className="mb-4 font-display text-[21px] font-bold text-bosque sm:mb-5 sm:text-[23px]">
                 Pide tu cotización
-              </span>
+              </h3>
+              <label htmlFor="c-nombre" className="mb-1.5 text-sm font-semibold">
+                Nombre
+              </label>
               <input
+                id="c-nombre"
                 type="text"
                 required
-                placeholder="Nombre"
+                autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="rounded-[10px] border border-line bg-surface-alt px-3.5 py-3.25 text-base text-ink focus:border-brand focus:bg-white focus:outline-none"
+                className={`${campo} mb-3.5 min-h-12`}
               />
+              <label htmlFor="c-wa" className="mb-1.5 text-sm font-semibold">
+                WhatsApp
+              </label>
               <input
+                id="c-wa"
                 type="tel"
                 required
-                placeholder="WhatsApp"
+                autoComplete="tel"
+                inputMode="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="rounded-[10px] border border-line bg-surface-alt px-3.5 py-3.25 text-base text-ink focus:border-brand focus:bg-white focus:outline-none"
+                className={`${campo} mb-3.5 min-h-12`}
               />
+              <label htmlFor="c-ref" className="mb-1.5 text-sm font-semibold">
+                Referencia o descripción de la pieza
+              </label>
               <textarea
+                id="c-ref"
                 required
                 rows={3}
-                placeholder="Referencia o descripción de la pieza"
                 value={reference}
                 onChange={(e) => setReference(e.target.value)}
-                className="resize-y rounded-[10px] border border-line bg-surface-alt px-3.5 py-3.25 text-base text-ink focus:border-brand focus:bg-white focus:outline-none"
+                className={`${campo} mb-4.5 resize-y py-3`}
               />
               <button
                 type="submit"
-                className="rounded-[10px] bg-brand py-3.75 text-base font-extrabold text-white hover:bg-brand-dark"
+                className={`${cls.btnBase} ${cls.btnDark} min-h-13 w-full cursor-pointer text-base`}
               >
                 Enviar solicitud
               </button>
-              <span className="text-center text-[12.5px] text-ink-faint">
+              <p className="mt-3 text-center text-[13px] text-grafito">
                 Respondemos el mismo día hábil.
-              </span>
+              </p>
             </form>
           )}
         </Reveal>
