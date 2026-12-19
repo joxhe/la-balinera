@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Fuentes de los modelos 3D (se compilan con la skill Teardown) y su salida
+    "3d/**",
+    "teardown-out/**",
+    "public/3d/**",
   ]),
 ]);
 

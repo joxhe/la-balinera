@@ -152,11 +152,22 @@ body {
   }
 }
 
-/* ---------- Diagrama del rodamiento (catálogo de medidas) ---------- */
-.lb-m {
-  transform-box: view-box;
-  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
-  vector-effect: non-scaling-stroke;
+/* ---------- Diagrama del rodamiento (catálogo de medidas) ----------
+ * Se animan las propiedades geométricas (r, cx, x, width…) y no `scale()`:
+ * escalar capas SVG las rasteriza y se ven borrosas durante la transición. */
+.lb-g {
+  --lb-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  transition:
+    r 0.55s var(--lb-ease),
+    rx 0.55s var(--lb-ease),
+    ry 0.55s var(--lb-ease),
+    cx 0.55s var(--lb-ease),
+    cy 0.55s var(--lb-ease),
+    x 0.55s var(--lb-ease),
+    y 0.55s var(--lb-ease),
+    width 0.55s var(--lb-ease),
+    height 0.55s var(--lb-ease),
+    transform 0.55s var(--lb-ease);
 }
 .lb-spin,
 .lb-spin-fast {

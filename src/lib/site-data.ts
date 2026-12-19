@@ -122,8 +122,25 @@ function mm(n: number) {
   return `${n} mm`;
 }
 
+/**
+ * Milímetros a pulgadas en fracción, como se mide en taller: redondeado al 1/32″ más
+ * cercano y simplificado (25 mm → 31/32″, 30 mm → 1 3/16″, 52 mm → 2 1/16″).
+ */
+export function pulgadas(milimetros: number): string {
+  const treintaidosavos = Math.round((milimetros / 25.4) * 32);
+  const enteros = Math.floor(treintaidosavos / 32);
+  let num = treintaidosavos % 32;
+  let den = 32;
+  while (num > 0 && num % 2 === 0) {
+    num /= 2;
+    den /= 2;
+  }
+  if (num === 0) return `${enteros}″`;
+  return enteros > 0 ? `${enteros} ${num}/${den}″` : `${num}/${den}″`;
+}
+
 function inch(n: number) {
-  return `${(n / 25.4).toFixed(2)}"`;
+  return pulgadas(n);
 }
 
 function mkMedida(ref: string, d: number, D: number, B: number): Medida {
@@ -748,7 +765,7 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   {
     q: "¿Hacen envíos a otros municipios?",
-    a: "Sí. Despachamos a Sucre, Córdoba, Bolívar y Magdalena. Coordinamos la transportadora por WhatsApp según el destino y el peso del pedido.",
+    a: "Sí. Hacemos envíos a toda Colombia. Coordinamos la transportadora por WhatsApp según el destino y el peso del pedido.",
   },
   {
     q: "¿Venden al por mayor?",
@@ -760,7 +777,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Qué medios de pago aceptan?",
-    a: "Efectivo, transferencia y datáfono en el almacén. Para pedidos con despacho confirmamos el medio de pago al cotizar.",
+    a: "Efectivo, transferencia, datáfono y Sistecrédito en el almacén. Para pedidos con despacho confirmamos el medio de pago al cotizar.",
   },
   {
     q: "¿Manejan garantía?",

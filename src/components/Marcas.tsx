@@ -28,7 +28,7 @@ export function Marcas() {
               <div
                 key={m.name}
                 title={m.name}
-                className="group flex h-16 items-center justify-center rounded-md border border-borde bg-white px-3 py-2 sm:h-20 sm:px-4.5 sm:py-3"
+                className="flex h-16 items-center justify-center rounded-md border border-borde bg-white px-3 py-2 transition-colors hover:border-plata sm:h-20 sm:px-4.5 sm:py-3"
               >
                 <Image
                   src={m.src}
@@ -36,7 +36,7 @@ export function Marcas() {
                   width={m.width}
                   height={m.height}
                   sizes="140px"
-                  className={`h-auto w-auto max-w-full object-contain opacity-75 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 ${
+                  className={`h-auto w-auto max-w-full object-contain ${
                     compacto ? "max-h-10 sm:max-h-13" : "max-h-7.5 sm:max-h-10"
                   }`}
                 />

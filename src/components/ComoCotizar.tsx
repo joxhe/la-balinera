@@ -1,4 +1,5 @@
-import { pasos } from "@/lib/site-data";
+import { PHONE_DISPLAY, PHONE_TEL, WA_GENERAL, pasos } from "@/lib/site-data";
+import { WhatsAppIcon } from "./icons/WhatsAppIcon";
 import { Reveal } from "./Reveal";
 import { cls } from "./ui";
 
@@ -35,6 +36,23 @@ export function ComoCotizar() {
             </li>
           ))}
         </ol>
+        <Reveal delay={150} className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-5">
+          <a
+            href={WA_GENERAL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${cls.btnBase} ${cls.btnDark} min-h-13.5 px-6.5 text-base`}
+          >
+            <WhatsAppIcon size={20} />
+            Cotizar por WhatsApp
+          </a>
+          <span className="text-center text-[15px] text-grafito sm:text-left">
+            o llámanos al{" "}
+            <a href={`tel:${PHONE_TEL}`} className="font-semibold text-musgo hover:text-bosque">
+              {PHONE_DISPLAY}
+            </a>
+          </span>
+        </Reveal>
       </div>
     </section>
   );

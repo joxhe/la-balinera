@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { medidasHref, productos, tiposFiltro, waLink } from "@/lib/site-data";
+import { WhatsAppIcon } from "./icons/WhatsAppIcon";
 import { Reveal } from "./Reveal";
 import { Eyebrow, cls } from "./ui";
 
@@ -95,12 +96,13 @@ export function Productos() {
                     {p.sub}
                   </span>
                 </div>
-                <div className="mt-auto flex gap-1.5 px-2.5 pb-2.5 sm:gap-2 sm:px-3.5 sm:pb-3.5">
+                {/* Botones apilados: lado a lado no caben en tarjetas de ~180 px. */}
+                <div className="mt-auto flex flex-col gap-1.5 px-2.5 pb-2.5 sm:gap-2 sm:px-3.5 sm:pb-3.5">
                   {tieneMedidas && (
                     <Link
                       href={medidasHref(p.slug)}
                       aria-label={`Ver medidas: ${p.name}`}
-                      className="flex min-h-11 flex-1 items-center justify-center rounded-md bg-marfil px-2 text-[13px] font-semibold text-bosque transition-colors hover:bg-[#E6E3D9] sm:text-sm"
+                      className="flex min-h-11 w-full items-center justify-center rounded-md bg-marfil px-2 text-[13px] font-semibold text-bosque transition-colors hover:bg-[#E6E3D9] sm:text-sm"
                     >
                       Medidas
                     </Link>
@@ -110,8 +112,9 @@ export function Productos() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Cotizar ${p.name} por WhatsApp`}
-                    className={`${cls.btnBase} ${cls.btnOutline} min-h-11 flex-1 px-2 text-[13px] sm:text-sm`}
+                    className={`${cls.btnBase} ${cls.btnMoss} min-h-11 w-full gap-1.5 px-2 text-[13px] sm:text-sm`}
                   >
+                    <WhatsAppIcon size={15} />
                     Cotizar
                   </a>
                 </div>
