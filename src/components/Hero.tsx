@@ -35,7 +35,7 @@ export function Hero() {
             Desde 1980 en Sucre
           </p>
           <h1
-            className="hero-in mb-5 font-display text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.98] font-bold tracking-[-0.025em] text-balance"
+            className="hero-in mb-5 font-display text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.98] font-bold tracking-tight text-balance"
             style={{ animationDelay: "80ms" }}
           >
             Almacén La Balinera
